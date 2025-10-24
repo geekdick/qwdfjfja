@@ -3,63 +3,136 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Профиль пользователя · DikiDi Clone</title>
+    <title>Профиль пользователя · ProРабота</title>
     <link rel="stylesheet" href="assets/css/base.css" />
   </head>
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="index.html">DikiDi Clone</a>
+        <a class="brand" href="index.html">ProРабота</a>
         <nav>
           <div class="auth-controls" data-auth-controls></div>
         </nav>
       </div>
     </header>
 
-    <main>
-      <section class="profile-card" data-profile-container>
-        <div class="profile-header">
-          <h1>Личный кабинет</h1>
-          <p class="service-meta">
-            <span data-profile-name></span>
-            <span data-profile-email></span>
-          </p>
-        </div>
+    <main class="container">
+      <div class="profile-layout" data-profile-container>
+        <aside class="profile-sidebar">
+          <div class="avatar">
+            <img src="https://api.dicebear.com/7.x/thumbs/svg?seed=ProRabota" alt="Аватар" data-profile-avatar />
+            <div>
+              <strong data-profile-name></strong>
+              <div class="text-muted" data-profile-email></div>
+            </div>
+          </div>
+          <div class="field" style="margin-top:16px">
+            <label for="avatarUrl">Фото (URL)</label>
+            <input type="url" id="avatarUrl" placeholder="https://..." />
+            <button type="button" class="button-primary" id="saveAvatarBtn">Обновить фото</button>
+          </div>
 
-        <div>
-          <h2>Ваши роли</h2>
-          <p>Роль определяет, какие разделы сервиса доступны. Вы можете быть клиентом и специалистом одновременно.</p>
-          <div class="roles-list">
-            <span class="badge" data-profile-roles></span>
+          <div class="field" style="margin-top:12px">
+            <label for="fullNameInput">Имя и фамилия</label>
+            <input type="text" id="fullNameInput" placeholder="Как вас называть" />
+            <button type="button" class="button-primary" id="saveProfileBtn">Сохранить профиль</button>
           </div>
-        </div>
 
-        <form data-roles-form>
-          <h3>Обновить роли</h3>
-          <p>Отметьте роли, которые хотите активировать.</p>
-          <div class="checkbox-row">
-            <input type="checkbox" id="roleClient" />
-            <label for="roleClient">Клиент</label>
+          <div class="faq-card">
+            <details>
+              <summary><strong>Помощь и вопросы</strong></summary>
+              <ul>
+                <li><strong>Как добавить услугу?</strong> — Заполните форму справа и сохраните.</li>
+                <li><strong>Как добавить время?</strong> — Введите дату и время, нажмите «Добавить слот».</li>
+                <li><strong>Как стать специалистом?</strong> — Включите роль «Специалист» ниже и сохраните.</li>
+              </ul>
+            </details>
           </div>
-          <div class="checkbox-row">
-            <input type="checkbox" id="roleSpecialist" />
-            <label for="roleSpecialist">Специалист</label>
-          </div>
-          <div class="form-actions">
-            <div class="alert hidden" data-profile-feedback></div>
-            <button type="submit" class="button-primary">Сохранить изменения</button>
-          </div>
-        </form>
-      </section>
+
+          <form data-roles-form style="margin-top:16px">
+            <h3>Роли</h3>
+            <div class="checkbox-row">
+              <input type="checkbox" id="roleClient" />
+              <label for="roleClient">Клиент</label>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="roleSpecialist" />
+              <label for="roleSpecialist">Специалист</label>
+            </div>
+            <div class="form-actions">
+              <div class="alert hidden" data-profile-feedback></div>
+              <button type="submit" class="button-primary">Сохранить</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="profile-main">
+          <h2>Мои услуги</h2>
+          <div class="service-list" data-user-services></div>
+          <hr />
+          <h3>Добавить услугу</h3>
+          <form data-add-service-form>
+            <div class="field">
+              <label for="svcTitle">Название</label>
+              <input id="svcTitle" name="title" required placeholder="Например, Стрижка мужская" />
+            </div>
+            <div class="field">
+              <label for="svcCategory">Категория</label>
+              <input id="svcCategory" name="category" required placeholder="Волосы" />
+            </div>
+            <div class="field">
+              <label for="svcDesc">Описание</label>
+              <textarea id="svcDesc" name="description" rows="3" placeholder="Короткое описание услуги"></textarea>
+            </div>
+            <div class="field">
+              <label for="svcPrice">Цена, ₽</label>
+              <input id="svcPrice" name="price" type="number" min="0" step="50" required />
+            </div>
+            <div class="field">
+              <label for="svcSlots">Слоты (необязательно)</label>
+              <input id="svcSlots" name="slots" placeholder="YYYY-MM-DD HH:mm; через ; (точка с запятой)" />
+              <div class="text-muted">Можно оставить пустым — клиенты увидят «По договоренности».</div>
+            </div>
+            <div class="form-actions">
+              <button class="button-primary" type="submit">Сохранить услугу</button>
+            </div>
+          </form>
+
+          <h3 style="margin-top:24px">Добавить слот к услуге</h3>
+          <form data-add-slot-form>
+            <div class="field">
+              <label for="slotService">Услуга</label>
+              <select id="slotService" name="service"></select>
+            </div>
+            <div class="field">
+              <label for="slotDate">Дата</label>
+              <input id="slotDate" name="date" type="date" />
+            </div>
+            <div class="field">
+              <label for="slotTime">Время</label>
+              <input id="slotTime" name="time" type="time" />
+            </div>
+            <div class="form-actions">
+              <button class="button-primary" type="submit">Добавить слот</button>
+            </div>
+          </form>
+        </section>
+      </div>
     </main>
 
     <footer>
-      © 2024 DikiDi Clone. Управляйте записями и расписанием в одном месте.
+      © 2024 ProРабота. Управляйте записями и расписанием в одном месте.
+      <div class="footer-controls">
+        <label class="theme-toggle">
+          <input type="checkbox" id="themeToggle" /> Тёмная тема
+        </label>
+      </div>
     </footer>
 
     <script src="assets/js/storage.js"></script>
     <script src="assets/js/services.js"></script>
     <script src="assets/js/auth.js"></script>
     <script src="assets/js/profile.js"></script>
+    <script src="assets/js/theme.js"></script>
   </body>
 </html>

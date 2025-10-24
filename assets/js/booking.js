@@ -27,19 +27,42 @@ function renderBooking() {
   const feedback = document.querySelector('[data-booking-feedback]');
   if (!form || !feedback) return;
 
+  // Подстановка слотов если они есть
+  const timeSelect = document.getElementById('time');
+  const slotContainer = document.querySelector('[data-slot-container]');
+  if (timeSelect && slotContainer) {
+    timeSelect.innerHTML = '';
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'По договоренности';
+    timeSelect.appendChild(placeholder);
+
+    if (Array.isArray(service.slots) && service.slots.length > 0) {
+      service.slots.forEach((iso) => {
+        const d = new Date(iso);
+        const option = document.createElement('option');
+        option.value = d.toTimeString().slice(0, 5);
+        option.textContent = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        option.setAttribute('data-date', d.toISOString().slice(0, 10));
+        timeSelect.appendChild(option);
+      });
+    }
+  }
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const date = form.date.value;
     const time = form.time.value;
 
-    if (!date || !time) {
-      feedback.textContent = 'Пожалуйста, выберите дату и время.';
+    if (!date) {
+      feedback.textContent = 'Пожалуйста, выберите дату визита.';
       feedback.classList.remove('hidden');
       feedback.classList.remove('success-message');
       return;
     }
 
-    feedback.textContent = `Заявка отправлена! Мы свяжемся с вами для подтверждения ${date} в ${time}.`;
+    const timeInfo = time ? ` в ${time}` : '';
+    feedback.textContent = `Заявка отправлена! Мы свяжемся с вами для подтверждения ${date}${timeInfo}.`;
     feedback.classList.remove('hidden');
     feedback.classList.add('success-message');
     form.reset();

@@ -6,7 +6,19 @@ function renderServices() {
   const list = document.querySelector('[data-services]');
   if (!list) return;
 
-  list.innerHTML = SERVICES.map((service) => `
+  const services = getAllServices();
+  list.innerHTML = services.map((service) => {
+    const hasSlots = Array.isArray(service.slots) && service.slots.length > 0;
+    const slotPreview = hasSlots
+      ? `<div class="slot-chips">${service.slots.slice(0, 3).map((iso) => {
+            const d = new Date(iso);
+            const dateStr = d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' });
+            const timeStr = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            return `<span class="slot-chip" title="${d.toLocaleString('ru-RU')}">${dateStr} · ${timeStr}</span>`;
+          }).join('')}</div>`
+      : `<div class="slot-chips"><span class="slot-chip" title="Специалист не добавил слоты">По договоренности</span></div>`;
+
+    return `
     <article class="service-card">
       <div class="service-meta">
         <span class="badge">${service.category}</span>
@@ -14,9 +26,10 @@ function renderServices() {
       </div>
       <h3>${service.title}</h3>
       <p>${service.description}</p>
+      ${slotPreview}
       <button class="button-primary" data-book-service="${service.id}">Записаться</button>
-    </article>
-  `).join('');
+    </article>`;
+  }).join('');
 }
 
 function handleBookClick(event) {

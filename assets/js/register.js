@@ -55,7 +55,9 @@ function handleRegisterSubmit(event) {
   setCurrentUserEmail(newUser.email);
   errorContainer.classList.add('hidden');
 
-  window.location.href = 'profile.html';
+  const isSpecialist = role === 'specialist';
+  const params = isSpecialist ? '?firstService=1' : '';
+  window.location.href = `profile.html${params}`;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
