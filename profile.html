@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Профиль пользователя · DikiDi Clone</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">DikiDi Clone</a>
+        <nav>
+          <div class="auth-controls" data-auth-controls></div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="profile-card" data-profile-container>
+        <div class="profile-header">
+          <h1>Личный кабинет</h1>
+          <p class="service-meta">
+            <span data-profile-name></span>
+            <span data-profile-email></span>
+          </p>
+        </div>
+
+        <div>
+          <h2>Ваши роли</h2>
+          <p>Роль определяет, какие разделы сервиса доступны. Вы можете быть клиентом и специалистом одновременно.</p>
+          <div class="roles-list">
+            <span class="badge" data-profile-roles></span>
+          </div>
+        </div>
+
+        <form data-roles-form>
+          <h3>Обновить роли</h3>
+          <p>Отметьте роли, которые хотите активировать.</p>
+          <div class="checkbox-row">
+            <input type="checkbox" id="roleClient" />
+            <label for="roleClient">Клиент</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="roleSpecialist" />
+            <label for="roleSpecialist">Специалист</label>
+          </div>
+          <div class="form-actions">
+            <div class="alert hidden" data-profile-feedback></div>
+            <button type="submit" class="button-primary">Сохранить изменения</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      © 2024 DikiDi Clone. Управляйте записями и расписанием в одном месте.
+    </footer>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/profile.js"></script>
+  </body>
+</html>
