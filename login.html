@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Войти · DikiDi Clone</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">DikiDi Clone</a>
+        <nav>
+          <div class="auth-controls" data-auth-controls></div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <form class="card" data-login-form>
+        <h1>Вход в аккаунт</h1>
+        <p class="text-center">Используйте свою почту и пароль, чтобы продолжить запись на услуги.</p>
+
+        <div class="alert hidden" data-login-error></div>
+
+        <div class="field">
+          <label for="email">Электронная почта</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Пароль</label>
+          <input type="password" id="password" name="password" placeholder="********" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="button-primary">Войти</button>
+          <p class="text-center">
+            Нет аккаунта? <a href="register.html">Создайте его</a>
+          </p>
+        </div>
+      </form>
+    </main>
+
+    <footer>
+      © 2024 DikiDi Clone. Онлайн-запись для клиентов и специалистов.
+    </footer>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Бронирование услуги · DikiDi Clone</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">DikiDi Clone</a>
+        <nav>
+          <div class="auth-controls" data-auth-controls></div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" data-booking-container>
+      <section class="hero-card">
+        <h1 data-booking-title>Выбор услуги</h1>
+        <p data-booking-description></p>
+        <p><strong>Стоимость:</strong> <span data-booking-price></span></p>
+
+        <form data-booking-form>
+          <h2>Подтвердите запись</h2>
+          <div class="field">
+            <label for="date">Дата визита</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+          <div class="field">
+            <label for="time">Время</label>
+            <input type="time" id="time" name="time" required />
+          </div>
+          <div class="form-actions">
+            <div class="alert hidden" data-booking-feedback></div>
+            <button type="submit" class="button-primary">Отправить заявку</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      © 2024 DikiDi Clone. Мы свяжем клиентов и специалистов.
+    </footer>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/booking.js"></script>
+  </body>
+</html>
