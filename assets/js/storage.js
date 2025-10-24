@@ -1,6 +1,7 @@
 const STORAGE_KEYS = {
   USERS: 'dikidi_users',
   CURRENT_USER_EMAIL: 'dikidi_current_user_email',
+  BOOKINGS: 'dikidi_bookings',
 };
 
 function loadUsers() {
@@ -72,3 +73,30 @@ function ensureSeedUsers() {
 }
 
 ensureSeedUsers();
+
+// Работа с заявками на бронирование
+function loadBookings() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
+    return raw ? JSON.parse(raw) : [];
+  } catch (error) {
+    console.error('Не удалось прочитать заявки из localStorage', error);
+    return [];
+  }
+}
+
+function saveBookings(bookings) {
+  localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(bookings));
+}
+
+function addBooking(booking) {
+  const bookings = loadBookings();
+  bookings.push(booking);
+  saveBookings(bookings);
+}
+
+function findBookingsByUserEmail(email) {
+  return loadBookings().filter((booking) => {
+    return booking.userEmail && booking.userEmail.toLowerCase() === email.toLowerCase();
+  });
+}
