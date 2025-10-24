@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Профиль пользователя · DikiDi Clone</title>
+    <title>Профиль пользователя · ProРабота</title>
     <link rel="stylesheet" href="assets/css/base.css" />
   </head>
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="index.html">DikiDi Clone</a>
+        <a class="brand" href="index.html">ProРабота</a>
         <nav>
           <div class="auth-controls" data-auth-controls></div>
         </nav>
@@ -19,47 +19,169 @@
     <main>
       <section class="profile-card" data-profile-container>
         <div class="profile-header">
-          <h1>Личный кабинет</h1>
-          <p class="service-meta">
-            <span data-profile-name></span>
-            <span data-profile-email></span>
-          </p>
+          <div class="profile-avatar">
+            <img id="profile-avatar" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM2MjRjZjUiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj4KPHBhdGggZD0iTTEyIDEyQzE0LjIwOTEgMTIgMTYgMTAuMjA5MSAxNiA4QzE2IDUuNzkwODYgMTQuMjA5MSA0IDEyIDRDOS43OTA4NiA0IDggNS43OTA4NiA4IDhDOCAxMC4yMDkxIDkuNzkwODYgMTIgMTIgMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIgMTRDOC42ODYyOSAxNCA2IDE2LjY4NjMgNiAyMEgxOEMxOCAxNi42ODYzIDE1LjMxMzcgMTQgMTIgMTRaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4KPC9zdmc+" alt="Аватар" />
+            <button id="change-avatar" class="change-avatar-btn">📷</button>
+          </div>
+          <div class="profile-info">
+            <h1>Личный кабинет</h1>
+            <p class="profile-name" data-profile-name></p>
+            <p class="profile-email" data-profile-email></p>
+          </div>
+          <button id="help-btn" class="help-btn">❓ Помощь</button>
         </div>
 
-        <div>
-          <h2>Ваши роли</h2>
-          <p>Роль определяет, какие разделы сервиса доступны. Вы можете быть клиентом и специалистом одновременно.</p>
-          <div class="roles-list">
-            <span class="badge" data-profile-roles></span>
+        <div class="profile-sections">
+          <div class="profile-section">
+            <h2>Личные данные</h2>
+            <form data-profile-form class="profile-form">
+              <div class="field">
+                <label for="profile-fullName">Имя и фамилия</label>
+                <input type="text" id="profile-fullName" name="fullName" required />
+              </div>
+              <div class="field">
+                <label for="profile-email">Электронная почта</label>
+                <input type="email" id="profile-email" name="email" required />
+              </div>
+              <div class="field">
+                <label for="profile-phone">Телефон</label>
+                <input type="tel" id="profile-phone" name="phone" placeholder="+7 (999) 123-45-67" />
+              </div>
+              <button type="submit" class="button-primary">Сохранить изменения</button>
+            </form>
+          </div>
+
+          <div class="profile-section">
+            <h2>Ваши роли</h2>
+            <p>Роль определяет, какие разделы сервиса доступны. Вы можете быть клиентом и специалистом одновременно.</p>
+            <div class="roles-list">
+              <span class="badge" data-profile-roles></span>
+            </div>
+            <form data-roles-form>
+              <h3>Обновить роли</h3>
+              <p>Отметьте роли, которые хотите активировать.</p>
+              <div class="checkbox-row">
+                <input type="checkbox" id="roleClient" />
+                <label for="roleClient">Клиент</label>
+              </div>
+              <div class="checkbox-row">
+                <input type="checkbox" id="roleSpecialist" />
+                <label for="roleSpecialist">Специалист</label>
+              </div>
+              <div class="form-actions">
+                <div class="alert hidden" data-profile-feedback></div>
+                <button type="submit" class="button-primary">Сохранить изменения</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="profile-section specialist-section hidden" data-specialist-section>
+            <h2>Мои услуги</h2>
+            <p>Управляйте своими услугами как специалист</p>
+            <div class="services-list" data-my-services></div>
+            <button id="add-service-btn" class="button-primary">+ Добавить услугу</button>
           </div>
         </div>
-
-        <form data-roles-form>
-          <h3>Обновить роли</h3>
-          <p>Отметьте роли, которые хотите активировать.</p>
-          <div class="checkbox-row">
-            <input type="checkbox" id="roleClient" />
-            <label for="roleClient">Клиент</label>
-          </div>
-          <div class="checkbox-row">
-            <input type="checkbox" id="roleSpecialist" />
-            <label for="roleSpecialist">Специалист</label>
-          </div>
-          <div class="form-actions">
-            <div class="alert hidden" data-profile-feedback></div>
-            <button type="submit" class="button-primary">Сохранить изменения</button>
-          </div>
-        </form>
       </section>
+
+      <!-- Модальное окно помощи -->
+      <div id="help-modal" class="modal hidden">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>Помощь</h2>
+            <button id="close-help" class="close-btn">&times;</button>
+          </div>
+          <div class="modal-body">
+            <h3>Часто задаваемые вопросы</h3>
+            <div class="faq-item">
+              <h4>Как изменить свои данные?</h4>
+              <p>Используйте форму "Личные данные" выше. Измените нужные поля и нажмите "Сохранить изменения".</p>
+            </div>
+            <div class="faq-item">
+              <h4>Как добавить услугу как специалист?</h4>
+              <p>Сначала активируйте роль "Специалист" в разделе "Ваши роли", затем используйте кнопку "Добавить услугу".</p>
+            </div>
+            <div class="faq-item">
+              <h4>Как записаться на услугу?</h4>
+              <p>Перейдите на главную страницу, выберите понравившуюся услугу и нажмите "Записаться".</p>
+            </div>
+            <div class="faq-item">
+              <h4>Как изменить аватар?</h4>
+              <p>Нажмите на иконку камеры рядом с аватаром и выберите изображение с вашего устройства.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Модальное окно добавления услуги -->
+      <div id="add-service-modal" class="modal hidden">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>Добавить услугу</h2>
+            <button id="close-add-service" class="close-btn">&times;</button>
+          </div>
+          <div class="modal-body">
+            <form id="add-service-form">
+              <div class="field">
+                <label for="service-title">Название услуги</label>
+                <input type="text" id="service-title" name="title" required />
+              </div>
+              <div class="field">
+                <label for="service-category">Категория</label>
+                <select id="service-category" name="category" required>
+                  <option value="">Выберите категорию</option>
+                  <option value="Ногтевой сервис">Ногтевой сервис</option>
+                  <option value="Брови">Брови</option>
+                  <option value="Массаж">Массаж</option>
+                  <option value="Волосы">Волосы</option>
+                  <option value="Макияж">Макияж</option>
+                  <option value="Другое">Другое</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="service-description">Описание</label>
+                <textarea id="service-description" name="description" rows="3" required></textarea>
+              </div>
+              <div class="field">
+                <label for="service-price">Цена (руб.)</label>
+                <input type="number" id="service-price" name="price" min="0" required />
+              </div>
+              <div class="field">
+                <label for="service-duration">Длительность (минуты)</label>
+                <input type="number" id="service-duration" name="duration" min="15" step="15" />
+              </div>
+              <div class="field">
+                <label for="service-time-slots">Доступные временные слоты (через запятую)</label>
+                <input type="text" id="service-time-slots" name="timeSlots" placeholder="9:00-10:00, 10:30-11:30, 14:00-15:00" />
+                <small>Оставьте пустым, если временные слоты не ограничены</small>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="button-primary">Добавить услугу</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
     </main>
 
     <footer>
-      © 2024 DikiDi Clone. Управляйте записями и расписанием в одном месте.
+      <div class="footer-content">
+        <div class="theme-toggle">
+          <button id="theme-toggle" class="theme-toggle-btn">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-text">Темная тема</span>
+          </button>
+        </div>
+        <div class="footer-text">
+          © 2024 ProРабота. Управляйте записями и расписанием в одном месте.
+        </div>
+      </div>
     </footer>
 
     <script src="assets/js/storage.js"></script>
     <script src="assets/js/services.js"></script>
     <script src="assets/js/auth.js"></script>
+    <script src="assets/js/theme.js"></script>
     <script src="assets/js/profile.js"></script>
   </body>
 </html>

@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Бронирование услуги · DikiDi Clone</title>
+    <title>Бронирование услуги · ProРабота</title>
     <link rel="stylesheet" href="assets/css/base.css" />
   </head>
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="index.html">DikiDi Clone</a>
+        <a class="brand" href="index.html">ProРабота</a>
         <nav>
           <div class="auth-controls" data-auth-controls></div>
         </nav>
@@ -30,7 +30,17 @@
           </div>
           <div class="field">
             <label for="time">Время</label>
-            <input type="time" id="time" name="time" required />
+            <select id="time" name="time" required>
+              <option value="">Выберите время</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phone">Ваш телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" required />
+          </div>
+          <div class="field">
+            <label for="notes">Дополнительные пожелания</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Оставьте комментарий, если нужно"></textarea>
           </div>
           <div class="form-actions">
             <div class="alert hidden" data-booking-feedback></div>
@@ -41,12 +51,23 @@
     </main>
 
     <footer>
-      © 2024 DikiDi Clone. Мы свяжем клиентов и специалистов.
+      <div class="footer-content">
+        <div class="theme-toggle">
+          <button id="theme-toggle" class="theme-toggle-btn">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-text">Темная тема</span>
+          </button>
+        </div>
+        <div class="footer-text">
+          © 2024 ProРабота. Мы свяжем клиентов и специалистов.
+        </div>
+      </div>
     </footer>
 
     <script src="assets/js/storage.js"></script>
     <script src="assets/js/services.js"></script>
     <script src="assets/js/auth.js"></script>
+    <script src="assets/js/theme.js"></script>
     <script src="assets/js/booking.js"></script>
   </body>
 </html>
