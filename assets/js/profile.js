@@ -28,6 +28,30 @@ function renderProfile(user) {
   if (specialistCheckbox) specialistCheckbox.checked = user.roles.specialist;
 }
 
+function formatPriceLocal(price) {
+  return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
+}
+
+function renderBookings(user) {
+  const container = document.querySelector('[data-profile-bookings]');
+  if (!container) return;
+  const bookings = findBookingsByUserEmail(user.email);
+  if (!bookings || bookings.length === 0) {
+    container.innerHTML = '<p class="text-center">Пока нет заявок.</p>';
+    return;
+  }
+  container.innerHTML = bookings.map((b) => `
+    <article class="service-card">
+      <div class="service-meta">
+        <span class="badge">${new Date(b.createdAt).toLocaleDateString('ru-RU')}</span>
+        <span>${formatPriceLocal(b.servicePrice)}</span>
+      </div>
+      <h3>${b.serviceTitle}</h3>
+      <p>Визит: ${b.date} в ${b.time}</p>
+    </article>
+  `).join('');
+}
+
 function handleRolesSubmit(event) {
   event.preventDefault();
   const clientCheckbox = document.querySelector('#roleClient');
@@ -56,6 +80,7 @@ function handleRolesSubmit(event) {
   feedback.classList.add('success-message');
   renderProfile(user);
   renderAuthControls();
+  renderBookings(user);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -63,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!user) return;
 
   renderProfile(user);
+  renderBookings(user);
   const form = document.querySelector('[data-roles-form]');
   if (form) {
     form.addEventListener('submit', handleRolesSubmit);

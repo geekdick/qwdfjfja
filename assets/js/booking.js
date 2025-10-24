@@ -39,6 +39,19 @@ function renderBooking() {
       return;
     }
 
+    const safeRandomId = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : `b_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const booking = {
+      id: safeRandomId,
+      userEmail: user.email,
+      serviceId: service.id,
+      serviceTitle: service.title,
+      servicePrice: service.price,
+      date,
+      time,
+      createdAt: new Date().toISOString(),
+    };
+    addBooking(booking);
+
     feedback.textContent = `Заявка отправлена! Мы свяжемся с вами для подтверждения ${date} в ${time}.`;
     feedback.classList.remove('hidden');
     feedback.classList.add('success-message');
