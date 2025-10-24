@@ -30,7 +30,17 @@
           </div>
           <div class="field">
             <label for="time">Время</label>
-            <input type="time" id="time" name="time" required />
+            <select id="time" name="time" required>
+              <option value="">Выберите время</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phone">Ваш телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" required />
+          </div>
+          <div class="field">
+            <label for="notes">Дополнительные пожелания</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Оставьте комментарий, если нужно"></textarea>
           </div>
           <div class="form-actions">
             <div class="alert hidden" data-booking-feedback></div>

@@ -11,9 +11,18 @@ function renderServices() {
       <div class="service-meta">
         <span class="badge">${service.category}</span>
         <span>${formatPrice(service.price)}</span>
+        ${service.duration ? `<span>${service.duration} мин</span>` : ''}
       </div>
       <h3>${service.title}</h3>
       <p>${service.description}</p>
+      ${service.timeSlots ? `
+        <div class="time-slots">
+          <h4>Доступное время:</h4>
+          <div class="time-slots-list">
+            ${service.timeSlots.map(slot => `<span class="time-slot">${slot}</span>`).join('')}
+          </div>
+        </div>
+      ` : ''}
       <button class="button-primary" data-book-service="${service.id}">Записаться</button>
     </article>
   `).join('');

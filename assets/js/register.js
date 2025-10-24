@@ -47,6 +47,7 @@ function handleRegisterSubmit(event) {
       client: role === 'client',
       specialist: role === 'specialist',
     },
+    myServices: []
   };
 
   const users = loadUsers();
@@ -54,6 +55,15 @@ function handleRegisterSubmit(event) {
   saveUsers(users);
   setCurrentUserEmail(newUser.email);
   errorContainer.classList.add('hidden');
+
+  // Если регистрируется как специалист, показываем предложение добавить услугу
+  if (role === 'specialist') {
+    const addService = confirm('Отлично! Вы зарегистрированы как специалист. Хотите добавить свою первую услугу прямо сейчас?');
+    if (addService) {
+      // Сохраняем флаг для показа модального окна добавления услуги
+      localStorage.setItem('showAddServiceModal', 'true');
+    }
+  }
 
   window.location.href = 'profile.html';
 }
