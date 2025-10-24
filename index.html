@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DikiDi Clone · Онлайн-запись на услуги</title>
+    <title>ProРабота · Онлайн-запись на услуги</title>
     <link rel="stylesheet" href="assets/css/base.css" />
   </head>
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="index.html">DikiDi Clone</a>
+        <a class="brand" href="index.html">ProРабота</a>
         <nav>
           <div class="auth-controls" data-auth-controls></div>
         </nav>
@@ -19,24 +19,23 @@
     <main>
       <section class="container hero">
         <div class="hero-text">
-          <h1>Онлайн-запись к проверенным специалистам</h1>
+          <h1>ProРабота — запись к проверенным специалистам рядом</h1>
           <p>
-            Находите мастеров красоты, массажистов и других специалистов поблизости, читайте описания
-            услуг и записывайтесь в пару кликов.
+            Найдите мастера, узнайте цену и свободные слоты — запишитесь за минуту.
           </p>
           <div class="service-meta">
             <span class="badge">5 000+ записей ежемесячно</span>
-            <span>Рейтинг специалистов формируется по отзывам клиентов</span>
+            <span>Рейтинг по отзывам клиентов</span>
           </div>
         </div>
-        <aside class="hero-card">
+        <div class="hero-steps hero-card">
           <h2>Как это работает</h2>
           <ul>
-            <li>Выберите услугу и подходящего специалиста</li>
-            <li>Авторизуйтесь как клиент или специалист</li>
-            <li>Запишитесь в удобное время и управляйте заявками в личном кабинете</li>
+            <li>1. Выберите услугу</li>
+            <li>2. Выберите время</li>
+            <li>3. Подтвердите запись</li>
           </ul>
-        </aside>
+        </div>
       </section>
 
       <section class="container">
@@ -46,12 +45,18 @@
     </main>
 
     <footer>
-      © 2024 DikiDi Clone. Сервис онлайн-записи для клиентов и специалистов.
+      © 2024 ProРабота. Сервис онлайн-записи для клиентов и специалистов.
+      <div class="footer-controls">
+        <label class="theme-toggle">
+          <input type="checkbox" id="themeToggle" /> Тёмная тема
+        </label>
+      </div>
     </footer>
 
     <script src="assets/js/storage.js"></script>
     <script src="assets/js/services.js"></script>
     <script src="assets/js/auth.js"></script>
     <script src="assets/js/index.js"></script>
+    <script src="assets/js/theme.js"></script>
   </body>
 </html>

@@ -11,6 +11,14 @@
   --radius-sm: 8px;
 }
 
+[data-theme="dark"] {
+  --color-bg: #0f1116;
+  --color-surface: #141823;
+  --color-text: #e8ebf2;
+  --color-muted: #a3a9c2;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -98,15 +106,15 @@ footer {
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 40px 24px 60px;
+  padding: 32px 24px 48px;
 }
 
 .hero {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 40px;
-  align-items: center;
-  margin-bottom: 50px;
+  grid-template-columns: 1fr; /* Всегда в одну колонку для лучшей читабельности */
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 16px; /* Уменьшаем отступ, чтобы услуги были видны почти сразу */
 }
 
 .hero-text h1 {
@@ -118,6 +126,12 @@ footer {
   font-size: 1.05rem;
   color: var(--color-muted);
   margin-bottom: 24px;
+}
+
+.hero .service-meta {
+  flex-direction: column; /* Каждая метка с новой строки */
+  align-items: flex-start;
+  gap: 6px;
 }
 
 .hero-card {
@@ -157,6 +171,29 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.service-card .button-primary {
+  margin-top: auto; /* Выравниваем кнопку по нижнему краю карточки */
+}
+
+.slot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot-chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(31, 35, 65, 0.18);
+  color: var(--color-text);
+  background: transparent;
+}
+
+[data-theme="dark"] .slot-chip {
+  border-color: rgba(232, 235, 242, 0.18);
 }
 
 .service-card h3 {
@@ -264,6 +301,11 @@ form.card h1 {
   text-align: center;
 }
 
+.text-muted {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
 .role-options {
   display: flex;
   gap: 16px;
@@ -299,6 +341,75 @@ form.card h1 {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+/* Новый более современный лэйаут профиля */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+}
+
+.profile-sidebar, .profile-main {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 24px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(31, 35, 65, 0.12);
+}
+
+.avatar .upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.faq-card {
+  margin-top: 16px;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(31, 35, 65, 0.12);
+  padding: 16px;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.service-list .service-card { gap: 8px; }
+
+.slot-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot-list .slot {
+  padding: 8px 12px;
+  border: 1px solid rgba(31, 35, 65, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.slot-list .slot.active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
 }
 
 .profile-header h1 {
@@ -348,6 +459,10 @@ form.card h1 {
   .services-grid {
     grid-template-columns: 1fr;
   }
+
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hidden {
@@ -360,4 +475,33 @@ form.card h1 {
 
 .auth-controls button {
   border: none;
+}
+
+/* Переключатель темы в футере */
+.footer-controls {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.theme-toggle input[type="checkbox"] {
+  width: 40px;
+  height: 22px;
+}
+
+.highlight {
+  animation: highlightFlash 1.6s ease-in-out;
+}
+
+@keyframes highlightFlash {
+  0% { box-shadow: 0 0 0 0 rgba(98, 76, 245, 0.0); }
+  30% { box-shadow: 0 0 0 6px rgba(98, 76, 245, 0.25); }
+  100% { box-shadow: 0 0 0 0 rgba(98, 76, 245, 0.0); }
 }
